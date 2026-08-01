@@ -1,0 +1,41 @@
+---
+import '../styles/global.css';
+import { t } from '../locales';
+
+/**
+ * Modo demo: la copia publicada bajo ctgcode.com simula un negocio que no
+ * existe. Sale con `noindex, follow` para que un buscador no la tome por una
+ * ficha legítima, pero sí siga los enlaces de vuelta al sitio.
+ */
+const isDemo = import.meta.env.PUBLIC_DEMO === 'true';
+const base = import.meta.env.BASE_URL;
+/**
+ * La base llega sin barra final (`trailingSlash: 'never'`), así que hay que
+ * ponerla al unir: sin ella `/automatizacion-x` + `favicon.svg` se pegaba en
+ * un `/automatizacion-xfavicon.svg` que solo fallaba en producción.
+ */
+const asset = (path: string) => `${base}/${path}`.replace(/\/{2,}/g, '/');
+---
+
+<!doctype html>
+<html lang={t.lang} class="scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{t.meta.title}</title>
+    <meta name="description" content={t.meta.description} />
+    {isDemo && <meta name="robots" content="noindex, follow" />}
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href={asset('favicon.svg')} type="image/svg+xml" />
+    <link
+      rel="preload"
+      href={asset('fonts/inter-latin.woff2')}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+  </head>
+  <body class="min-h-dvh">
+    <slot />
+  </body>
+</html>
