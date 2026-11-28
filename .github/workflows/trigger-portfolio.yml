@@ -13,5 +13,5 @@ jobs:
         uses: peter-evans/repository-dispatch@v3
         with:
           token: ${{ secrets.PORTFOLIO_TRIGGER_TOKEN }}
-          repository: ctgcode-com/ctgcode.com
+          repository: ctgcodesas/ctgcode.com
           event-type: update-projects
